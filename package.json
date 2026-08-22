@@ -1,0 +1,35 @@
+{
+  "name": "@autodisc/sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Official TypeScript SDK for the Autodisc public API",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AutoDisc/autodisc-js.git"
+  },
+  "bugs": { "url": "https://github.com/AutoDisc/autodisc-js/issues" },
+  "homepage": "https://docs.autodisc.xyz",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "prepack": "npm run clean && npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.0"
+  },
+  "engines": { "node": ">=18" },
+  "publishConfig": { "access": "public" }
+}
