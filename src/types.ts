@@ -106,3 +106,60 @@ export interface ServerMutationResult {
   operation: ServerOperation;
   idempotent_replay: boolean;
 }
+
+export type BucketState =
+  | "provisioning" | "active" | "quota_hold" | "deleting" | "deleted" | "failed";
+
+export interface Bucket {
+  id: string;
+  project_id: string;
+  environment_id: string | null;
+  name: string;
+  slug: string;
+  region: string;
+  status: BucketState;
+  visibility: "private" | "public";
+  versioning_enabled: boolean;
+  endpoint: string | null;
+  logical_bytes: number;
+  billable_bytes: number;
+  object_count: number;
+  storage_price_usd_per_gb_month: string;
+  price_policy_version: string;
+  status_reason: string | null;
+  billing_started_at: string | null;
+  last_metered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BucketCredentials {
+  access_key_id: string;
+  secret_access_key: string;
+  endpoint: string;
+  region: string;
+  bucket: string;
+  reveal: "once";
+}
+
+export interface CreateBucketInput {
+  name: string;
+  region: string;
+  idempotency_key: string;
+}
+
+export interface BucketCreateResult {
+  bucket: Bucket;
+  /** Only returned once, on the first successful create request. */
+  credentials: BucketCredentials | null;
+  idempotent_replay: boolean;
+}
+
+export interface BucketUsage {
+  logical_bytes: number;
+  billable_bytes: number;
+  object_count: number;
+  included_gb_month: string;
+  storage_price_usd_per_gb_month: string;
+  last_metered_at: string | null;
+}
