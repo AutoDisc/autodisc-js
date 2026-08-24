@@ -24,6 +24,22 @@ const created = await autodisc.servers.create("PROJECT_UUID", {
 await autodisc.servers.wait("PROJECT_UUID", created.server.id);
 ```
 
+Managed buckets use the same project-scoped client. Storage is metered from
+average resident bytes; repeated uploads and downloads are not themselves
+storage usage. The first 1 GB-month per account is included.
+
+```ts
+const createdBucket = await autodisc.buckets.create("PROJECT_UUID", {
+  name: "uploads",
+  region: "fsn1",
+  idempotency_key: "uploads-v1",
+});
+
+// Save this immediately: secret_access_key is revealed only once.
+console.log(createdBucket.credentials);
+const usage = await autodisc.buckets.usage("PROJECT_UUID", createdBucket.bucket.id);
+```
+
 API keys are sent with `X-API-Key`. The default API base URL is
 `https://api.autodisc.xyz/api/v1`; pass `baseUrl` to use another environment.
 

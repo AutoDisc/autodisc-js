@@ -6,6 +6,10 @@ import type {
   ServerLifecycleAction,
   ServerMutationResult,
   ServerQuote,
+  Bucket,
+  BucketCreateResult,
+  BucketUsage,
+  CreateBucketInput,
 } from "./types.js";
 
 export interface AutodiscClientOptions {
@@ -23,6 +27,8 @@ export class AutodiscApiError extends Error {
 
 const projectPath = (projectId: string) =>
   `/projects/${encodeURIComponent(projectId)}/servers`;
+const bucketPath = (projectId: string) =>
+  `/projects/${encodeURIComponent(projectId)}/buckets`;
 
 export class Autodisc {
   private readonly baseUrl: string;
@@ -115,5 +121,24 @@ export class Autodisc {
         });
       }
     },
+  };
+
+  readonly buckets = {
+    list: (projectId: string) => this.request<Bucket[]>(bucketPath(projectId)),
+    get: (projectId: string, bucketId: string) =>
+      this.request<Bucket>(`${bucketPath(projectId)}/${encodeURIComponent(bucketId)}`),
+    create: (projectId: string, input: CreateBucketInput) =>
+      this.request<BucketCreateResult>(bucketPath(projectId), {
+        method: "POST",
+        body: JSON.stringify(input),
+      }),
+    usage: (projectId: string, bucketId: string) =>
+      this.request<BucketUsage>(
+        `${bucketPath(projectId)}/${encodeURIComponent(bucketId)}/usage`,
+      ),
+    delete: (projectId: string, bucketId: string) =>
+      this.request<void>(`${bucketPath(projectId)}/${encodeURIComponent(bucketId)}`, {
+        method: "DELETE",
+      }),
   };
 }
